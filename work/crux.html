@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUX — Student information system · Abdullah AbouZaid</title>
+<meta name="description" content="CRUX case study: a tutoring-centre student information system specified as a BRD with twelve acceptance scenarios, from enrolment to bilingual parent reporting and UAE VAT invoicing.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23e2b15c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark">A</span>
+      <span class="brand__name">AbouZaid</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav__cta" href="mailto:a.abouzaid.eg@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap case-nav">
+    <a class="back" href="../index.html#work">← All work</a>
+  </div>
+
+  <article class="wrap">
+    <header class="case-hero">
+      <div class="case-hero__cat">02 — Requirements · Hackathon</div>
+      <h1>CRUX <em>/ a real system, specified</em></h1>
+      <p class="case-hero__dek">
+        A student information system for a Dubai tutoring centre, built in a hackathon sprint — and specified
+        the way it should be: a business requirements document, twelve acceptance scenarios, and a stakeholder
+        map that survived contact with the billing edge cases.
+      </p>
+
+      <div class="case-meta">
+        <div class="case-meta__item">
+          <div class="case-meta__k">Role</div>
+          <div class="case-meta__v">Business analyst — BRD, acceptance criteria, stakeholder analysis</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Context</div>
+          <div class="case-meta__v">Replit Hackathon, Dubai</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Timeline</div>
+          <div class="case-meta__v">October 2026</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Domain</div>
+          <div class="case-meta__v">Education · billing · UAE VAT compliance</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="case-body">
+      <h2>The brief</h2>
+      <p>
+        Small tutoring centres in the UAE usually run on a spreadsheet and a WhatsApp group. Enrolment lives in
+        one file, attendance in another, invoices are typed by hand into a template, and the parent-facing
+        progress report is written from memory the week before a term ends. It works — until the centre grows
+        past about forty students and the admin becomes a full-time job made of copy-paste.
+      </p>
+      <p>
+        CRUX was scoped as the system that replaces that. Not an ERP, not a learning platform: the operational
+        spine of a tutoring centre, from a student's first enquiry through to the invoice the accountant files.
+      </p>
+
+      <div class="pull">
+        The interesting requirement was never enrolment. It was everything that happens to a student after
+        they enrol — and what happens to a parent at the end of a term.
+      </div>
+
+      <h2>Scope I defined</h2>
+      <ul>
+        <li><strong>Enrolment and student records</strong> — guardian details, year group, subject and level, sessions booked, trial-to-paid conversion.</li>
+        <li><strong>Tutor and session management</strong> — assignment to sessions, room and time, attendance capture, cancellation handling and the credit or reschedule that follows.</li>
+        <li><strong>Bilingual parent reporting</strong> — the end-of-term report generated in English and Arabic, using the same source data, because a parent who cannot read the report does not renew.</li>
+        <li><strong>VAT-compliant invoicing</strong> — line items per student and term, correct treatment of discounts and credits, and the fields a UAE tax invoice is legally required to carry.</li>
+      </ul>
+
+      <h2>How I specified it</h2>
+      <p>
+        The BRD was written to be buildable by someone who had never met the centre owner. That meant pinning
+        down the ugly cases early: a mid-term cancellation, a sibling discount applied after invoicing, a
+        makeup session that must not be billed twice, a refund on a paid invoice.
+      </p>
+      <ul>
+        <li><strong>Twelve acceptance scenarios</strong>, written in Given / When / Then form so each one is a test, not an opinion — which is what let the build team prove it was done rather than argue about it.</li>
+        <li><strong>A stakeholder analysis</strong> covering the centre owner, the registrar, the tutor, the student, the parent, and the accountant who signs off on VAT treatment — with each party's success defined before any screen was drawn.</li>
+        <li><strong>Process models</strong> for the enrolment-to-invoice flow, because the handoffs between the registrar and the accountant were where the spreadsheet actually broke.</li>
+      </ul>
+
+      <h2>Sizing the market honestly</h2>
+      <p>
+        Any claim about "the tutoring market" needs a denominator. Rather than quote a consultancy figure, I
+        counted from the <strong>KHDA register</strong> — the Dubai education authority's public list of licensed
+        institutions — and sized the addressable base at <strong>1,689 institutes</strong>. That number became the
+        argument for building the product at all: it is a market of thousands of businesses running on
+        spreadsheets, most too small to ever be sold enterprise software.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><div class="stat__v">12</div><div class="stat__l">Acceptance scenarios, Given / When / Then</div></div>
+        <div class="stat"><div class="stat__v">1,689</div><div class="stat__l">Licensed institutes counted from the KHDA register</div></div>
+        <div class="stat"><div class="stat__v">2</div><div class="stat__l">Languages generated from one data source</div></div>
+      </div>
+
+      <h2>What I'd carry into a real build</h2>
+      <ul>
+        <li><strong>Compliance is a requirement, not a feature.</strong> VAT fields, retention and bilingual output change the data model. Bolting them on later means rebuilding the invoice.</li>
+        <li><strong>The end-of-term report is the product.</strong> For a parent, that document is the entire relationship with the centre. It deserved first-class status in the scope, not a "reports" tab.</li>
+        <li><strong>A hackathon BRD is a forcing function.</strong> Writing twelve scenarios in a day exposes every assumption a team would otherwise discover in demo week — and it's the same discipline behind the PDDs I write for UiPath developers at work.</li>
+      </ul>
+    </div>
+  </article>
+
+  <nav class="wrap case-next" aria-label="Next project">
+    <div class="case-next__label">Next</div>
+    <a href="ghealth.html">ghealth &amp; batman-fit <span>Go CLI + readiness engine ↗</span></a>
+  </nav>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year">2026</span> Abdullah Ahmed AbouZaid</span>
+  <span><a href="../index.html">Back to portfolio</a></span>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

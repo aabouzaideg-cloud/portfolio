@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Insurance — IS strategy &amp; servicing architecture · Abdullah AbouZaid</title>
+<meta name="description" content="ISA 405 capstone: a TOGAF-based target architecture for a UAE insurer's Life back office, with AS-IS/TO-BE models, a costed business case and a gated migration plan.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23e2b15c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark">A</span>
+      <span class="brand__name">AbouZaid</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav__cta" href="mailto:a.abouzaid.eg@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap case-nav">
+    <a class="back" href="../index.html#work">← All work</a>
+  </div>
+
+  <article class="wrap">
+    <header class="case-hero">
+      <div class="case-hero__cat">04 — Enterprise architecture · Capstone</div>
+      <h1>Union Insurance <em>/ the arithmetic of a backlog</em></h1>
+      <p class="case-hero__dek">
+        A UAE insurer's smallest line of business carries almost half its liabilities — and services it with a
+        paper loop and a six-month queue. As group leader of five, I designed the target servicing architecture,
+        costed the manual workflow, and delivered a prototype with an ROI and a risk register attached.
+      </p>
+
+      <div class="case-meta">
+        <div class="case-meta__item">
+          <div class="case-meta__k">Role</div>
+          <div class="case-meta__v">Group leader of five — architecture, business case, prototype</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Course</div>
+          <div class="case-meta__v">ISA 405 — Enterprise IS Strategy, AUS</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Framework</div>
+          <div class="case-meta__v">TOGAF ADM · AS-IS / TO-BE</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Deliverables</div>
+          <div class="case-meta__v">Architecture, cost model, prototype, risk register</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="case-body">
+      <h2>The diagnosis</h2>
+      <p>
+        The project started with a mismatch that looked like a reporting error and turned out to be the whole
+        story. Union's Life segment produces <strong>4.0% of insurance revenue</strong> and sits behind
+        <strong>46.0% of total liabilities</strong>. Small line, enormous servicing obligation.
+      </p>
+
+      <figure class="figure">
+        <img src="../assets/img/union-lifeshare.png" alt="Chart comparing Life segment share of insurance revenue against share of total liabilities">
+        <figcaption>Life: 4.0% of insurance revenue, 46.0% of total liabilities</figcaption>
+      </figure>
+
+      <p>
+        The back office servicing that book runs on documents moving between people. Cases are logged, sorted,
+        routed, chased and filed by hand. Nobody designed it that way; it accreted. And because it was never
+        designed, nobody could say what it cost — which is exactly why it never got fixed.
+      </p>
+
+      <h2>Making the invisible cost visible</h2>
+      <p>
+        The centrepiece of the analysis was a capacity model built from observation rather than assertion:
+        11,500 cases a year at roughly three documents per case, with 17.5 minutes of handling per case.
+        Against a normal day of about 150 documents, demand is <strong>roughly double the capacity of one full-time
+        equivalent</strong> — and one person's 450 available minutes divide into 77–78 documents, against the 80–100
+        actually observed.
+      </p>
+
+      <figure class="figure">
+        <img src="../assets/img/union-capacity.png" alt="Bar chart of daily case demand against 1.0 and 2.0 FTE capacity lines">
+        <figcaption>Demand against capacity: 1.0 FTE and 2.0 FTE thresholds</figcaption>
+      </figure>
+
+      <div class="stats">
+        <div class="stat"><div class="stat__v">11,500</div><div class="stat__l">Servicing cases a year</div></div>
+        <div class="stat"><div class="stat__v">1.9–2.5</div><div class="stat__l">Full-time equivalents consumed by manual handling</div></div>
+        <div class="stat"><div class="stat__v">AED 286–381<em>k</em></div><div class="stat__l">Annual cost of the manual workflow</div></div>
+        <div class="stat"><div class="stat__v">5,750</div><div class="stat__l">Cases waiting — a six-month queue</div></div>
+        <div class="stat"><div class="stat__v">17.5<em>min</em></div><div class="stat__l">Measured handling time per case</div></div>
+        <div class="stat"><div class="stat__v">2×</div><div class="stat__l">Demand against one FTE of capacity</div></div>
+      </div>
+
+      <div class="pull">
+        The backlog was arithmetic, not attitude. Once you can put a number on the loop, the argument stops
+        being about effort and starts being about money.
+      </div>
+
+      <h2>The target architecture</h2>
+      <p>
+        Using TOGAF as the spine, we built the architecture in the order the framework demands — business, then
+        data, then application — because most failed insurance transformations start with a vendor and work
+        backwards.
+      </p>
+      <ul>
+        <li><strong>Business architecture.</strong> AS-IS servicing process models for the Life back office, with each step tagged by value-add, cycle time and failure mode; TO-BE models that remove the handoffs rather than accelerate them.</li>
+        <li><strong>Data architecture.</strong> A single case entity as the spine — replacing document-shaped records with a case-shaped one, so status becomes a field rather than a question you ask a colleague.</li>
+        <li><strong>Application architecture.</strong> Component design for intake, workflow, document management and reporting, with explicit integration contracts between them and the existing policy administration system.</li>
+        <li><strong>Migration.</strong> A phased plan with three stage gates and change management running continuously — because the diagnosis identified adoption, not technology, as the binding constraint.</li>
+      </ul>
+
+      <figure class="figure">
+        <img src="../assets/img/union-gantt.png" alt="Programme schedule showing three gated phases with change management running throughout">
+        <figcaption>Programme schedule: three gates, with change management continuous rather than a closing task</figcaption>
+      </figure>
+
+      <h2>The business case</h2>
+      <p>
+        An architecture that can't be funded is a drawing. So the case was costed end to end: <strong>AED 1.58M
+        over three years</strong>, break-even in <strong>month 27</strong>, and a net present value of AED 0.52M over three
+        years rising to AED 2.36M over five — before counting the revenue that a six-month servicing queue quietly
+        costs.
+      </p>
+
+      <figure class="figure">
+        <img src="../assets/img/union-roi.png" alt="Cumulative cost and benefit curve showing break-even in month 27">
+        <figcaption>Cumulative cost against benefit — break-even at month 27</figcaption>
+      </figure>
+
+      <p>
+        We paired the case with a working prototype and a risk register that named the real threats: data
+        migration fidelity, adoption among staff whose jobs change, integration risk with the legacy policy
+        system, and the temptation to automate a process nobody had yet defined.
+      </p>
+
+      <h2>What I took from leading it</h2>
+      <ul>
+        <li><strong>Cost the current state first.</strong> The fastest way to get an organisation to change is to show it, in its own currency, what staying still costs.</li>
+        <li><strong>Scope discipline is a leadership act.</strong> With five people and one semester, the value was in saying no to the parts of the enterprise that weren't the argument.</li>
+        <li><strong>Prototype early.</strong> A clickable version of the TO-BE case view did more for stakeholder buy-in than thirty pages of models — the same reason I build a UiPath proof-of-concept before writing the full PDD.</li>
+      </ul>
+    </div>
+  </article>
+
+  <nav class="wrap case-next" aria-label="Next project">
+    <div class="case-next__label">Next</div>
+    <a href="vca.html">Van Cleef &amp; Arpels <span>Perlée campaign strategy ↗</span></a>
+  </nav>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year">2026</span> Abdullah Ahmed AbouZaid</span>
+  <span><a href="../index.html">Back to portfolio</a></span>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
