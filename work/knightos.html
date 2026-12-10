@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnightOS — adaptive training engine with a guarded LLM layer · Abdullah AbouZaid</title>
+<meta name="description" content="A local-first macOS training app: rolling-baseline readiness scoring, a constraint-based split engine, and an LLM layer with schema validation and a ±15-point drift guardrail.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23e2b15c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark">A</span>
+      <span class="brand__name">AbouZaid</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#ai">AI</a>
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav__cta" href="mailto:a.abouzaid.eg@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap case-nav">
+    <a class="back" href="../index.html#work">← All work</a>
+  </div>
+
+  <article class="wrap">
+    <header class="case-hero">
+      <div class="case-hero__cat">03 — Builds &amp; applied AI</div>
+      <h1>KnightOS <em>(batman-fit)</em></h1>
+      <p class="case-hero__dek">
+        A local-first macOS training app. It reads health telemetry, turns it into a readiness score from rolling
+        baselines, and re-plans a seven-day split around one immovable constraint — a Tuesday basketball session.
+        An LLM writes the reasoning behind each change, but a deterministic engine keeps final authority.
+      </p>
+
+      <div class="case-meta">
+        <div class="case-meta__item">
+          <div class="case-meta__k">Role</div>
+          <div class="case-meta__v">Sole developer — architecture, implementation, docs</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Stack</div>
+          <div class="case-meta__v">Python · FastAPI · pywebview · SQLite · Ollama · Instructor</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Interface</div>
+          <div class="case-meta__v">Native desktop window, local-only on 127.0.0.1</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__k">Repo</div>
+          <div class="case-meta__v"><a href="https://github.com/aabouzaideg-cloud/KnightOS">github.com/aabouzaideg-cloud/KnightOS</a></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="case-body">
+      <h2>The problem</h2>
+      <p>
+        Readiness is not a field in an API response. It is a judgement assembled from imperfect signals — HRV,
+        resting heart rate, sleep, recent load — and any system that produces one has to be transparent enough
+        that a user can look at it and disagree with it. That was the actual design problem here. The code was
+        the easy part.
+      </p>
+
+      <h2>Readiness as a computed baseline, not a vibe</h2>
+      <p>
+        The scorer keeps a rolling <strong>mean and standard deviation</strong> per metric over a configurable
+        window, then reads today against that baseline: HRV above baseline is good, resting heart rate below
+        baseline is good, sleep above baseline is good. When a metric is missing that day, it is skipped and
+        <em>its weight is redistributed</em> across the metrics that did arrive — so a night without a
+        sleep reading degrades the score's confidence instead of silently scoring it as zero.
+      </p>
+
+      <h2>The engine enforces; the model advises</h2>
+      <p>
+        This is the architectural decision the whole project rests on. Language models are good at explaining and
+        bad at guaranteeing. So the two responsibilities are split, and the split is enforced in code:
+      </p>
+      <ul>
+        <li><strong>The deterministic engine owns scheduling.</strong> A constraint-based split allocates volume, protects the fixed Tuesday session, and refuses to train the same muscle group on consecutive days.</li>
+        <li><strong>The model owns reasoning and exercise selection.</strong> It receives the computed score and the day's target muscles, and returns a structured workout plus a rationale.</li>
+        <li><strong>The model cannot overwrite the score.</strong> Its output is validated against the deterministic result before it is ever shown to a user.</li>
+        <li><strong>Failure is a defined state, not an exception.</strong> Every result carries <code>source: "llm" | "fallback"</code>, so the UI — and the user — always know which one produced the plan.</li>
+      </ul>
+
+      <h2>The LLM layer, and its guardrails</h2>
+      <p>
+        The model runs behind an <strong>OpenAI-compatible endpoint</strong> pointed at Ollama, which means the
+        provider is a configuration value rather than a rewrite — the same code runs against a local model or a
+        hosted one, and the model itself is overridable by environment variable.
+      </p>
+      <p>
+        Output is constrained with <strong>Instructor plus Pydantic schemas</strong>, so a response either
+        validates against a typed contract or it is rejected. There is no code path that parses prose.
+      </p>
+
+      <div class="codeblock"><span class="c"># guardrail: the model may refine the score, never invent it</span>
+MAX_SCORE_DRIFT = <span class="k">15</span>
+
+<span class="c"># a returned assessment is rejected if it drifts beyond the bound</span>
+<span class="k">if</span> abs(assessment.readiness_score - det.score) &gt; MAX_SCORE_DRIFT:
+    <span class="k">return</span> f<span class="s">"score drift {...} &gt; {MAX_SCORE_DRIFT}"</span>
+
+<span class="c"># and if rejection or a dead endpoint leaves us without a plan,</span>
+<span class="c"># a deterministic template takes over — the app never fails open</span>
+<span class="k">return</span> _fallback(day, det, <span class="s">f"llm error: {type(exc).__name__}"</span>)</div>
+
+      <p>
+        Three properties fall out of that: the system degrades gracefully instead of failing, the model's
+        influence is bounded and measurable, and every decision is attributable after the fact. Reasoning models
+        also needed a generous output budget — the config documents that explicitly rather than leaving it to
+        be discovered in production.
+      </p>
+
+      <div class="pull">
+        A model that can only <em>refine</em> a score, within a stated bound, with an audit trail and a
+        deterministic fallback, is a model you can put in front of a user. That is an architecture decision,
+        not a prompt.
+      </div>
+
+      <h2>Integration: consuming a CLI as a typed contract</h2>
+      <p>
+        Health data comes in through <a href="https://github.com/Google-Health-API/google-health-cli">ghealth</a>,
+        an open-source Go CLI for the Google Health API — used here as an external dependency, invoked as a
+        subprocess and consumed as JSON. The wrapper (<code>ghealth_client.py</code>) is where the interesting
+        work sits: normalising its output into typed records, handling the failure modes, and keeping the app
+        decoupled from the CLI's own evolution.
+      </p>
+      <p>
+        Building on someone else's interface rather than around it is its own discipline — the contract is the
+        product, and the integration is judged on what it does when the contract is not honoured.
+      </p>
+
+      <h2>Agent-readable repositories</h2>
+      <p>
+        Both of my AI-adjacent projects carry an <code>AGENTS.md</code> and a <code>PROJECT_STATE.md</code>:
+        a written brief of architecture, invariants and current state, kept in the repo so that an AI coding
+        agent can resume work cold without re-deriving context. It is a small practice with a large effect —
+        the same instinct as writing a PDD, applied to a collaborator that cannot ask follow-up questions.
+      </p>
+
+      <h2>Local-first, on purpose</h2>
+      <p>
+        FastAPI binds to <code>127.0.0.1</code> inside the pywebview shell. History lives in SQLite via the
+        standard library. No account, no server, no health data leaving the machine. The UI is hand-built —
+        vanilla HTML and JS, fonts vendored, no CDN — and the anatomy panel is a still image rendered offline
+        from a 3-D model by a script rather than a live WebGL scene, so it loads instantly and works with no
+        network at all.
+      </p>
+
+      <h2>What it taught me</h2>
+      <p>
+        The hard part was never the code — it was <strong>modelling the domain honestly</strong>. That is the
+        same problem I solve professionally when a business process becomes a PDD: the value is in the
+        definitions, not the syntax.
+      </p>
+      <p>
+        It also sharpened how I think about automation generally. A UiPath bot, a Go binary and an LLM agent
+        are all the same ask: write down what the process actually is, precisely enough that a machine can act
+        on it without surprising anyone. The corollary I now design for by default is that the machine should
+        fail loudly and fall back predictably, because the plan that nobody can explain is the plan nobody
+        will trust.
+      </p>
+    </div>
+  </article>
+
+  <nav class="wrap case-next" aria-label="Next project">
+    <div class="case-next__label">Next</div>
+    <a href="union-insurance.html">Union Insurance <span>Enterprise architecture, costed ↗</span></a>
+  </nav>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year">2026</span> Abdullah Ahmed AbouZaid</span>
+  <span><a href="../index.html">Back to portfolio</a></span>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

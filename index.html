@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdullah AbouZaid — Information Systems &amp; Business Analytics</title>
-<meta name="description" content="Portfolio of Abdullah AbouZaid — RPA Business Analyst and Information Systems & Business Analytics senior at AUS. Requirements engineering, process automation and site intelligence.">
+<meta name="description" content="Portfolio of Abdullah AbouZaid — RPA Business Analyst and Information Systems & Business Analytics graduate (AUS '26). Requirements engineering, process automation and data analysis.">
 <meta name="theme-color" content="#0b0c0d">
 <meta property="og:title" content="Abdullah AbouZaid — Systems, Automation, Data">
-<meta property="og:description" content="RPA Business Analyst. IS & Business Analytics senior at AUS. Selected work: PlacePilot, CRUX, ghealth, Union Insurance architecture, Van Cleef & Arpels campaign.">
+<meta property="og:description" content="RPA Business Analyst. IS & Business Analytics graduate, AUS '26. Selected work: PlacePilot, CRUX, batman-fit, Union Insurance architecture, Van Cleef & Arpels campaign.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23e2b15c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
     <nav class="nav__links" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#ai">AI</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#about">About</a>
     </nav>
@@ -43,7 +44,7 @@
         <div class="hero__status"><span class="dot"></span> Dubai, UAE · Information Systems &amp; Business Analytics ’26</div>
         <h1>Abdullah<em>AbouZaid</em></h1>
         <p class="hero__lede">
-          Information Systems &amp; Business Analytics senior at the American University of Sharjah,
+          Information Systems &amp; Business Analytics graduate of the American University of Sharjah,
           currently working as an <strong>RPA Business Analyst</strong>. I sit between the business and the build:
           mapping how work actually happens, writing the requirements that make it automatable,
           then proving it works in UAT.
@@ -160,23 +161,23 @@
         <article class="card" data-cat="builds">
           <div class="card__top">
             <span class="card__idx">03</span>
-            <span class="card__cat">Go · Python · APIs</span>
+            <span class="card__cat">Python · LLM · APIs</span>
           </div>
-          <h3>ghealth &amp; batman-fit <span>Personal builds</span></h3>
+          <h3>KnightOS <span>Adaptive training engine</span></h3>
           <p class="card__desc">
-            A Go CLI covering 40+ Google Health API data types with OAuth2 refresh, pagination and timezone
-            handling — then a FastAPI app on top that scores daily readiness and rewrites a training split
-            around a fixed weekly session.
+            A local-first macOS app that scores daily readiness from rolling baselines, then re-plans a seven-day
+            training split around a fixed weekly session. An LLM writes the reasoning — behind schema validation,
+            a drift guardrail and a deterministic fallback.
           </p>
           <div class="card__metrics">
-            <div class="card__metric"><strong>40+</strong><span>Verified data types</span></div>
-            <div class="card__metric"><strong>1 binary</strong><span>Zero runtime deps</span></div>
+            <div class="card__metric"><strong>±15</strong><span>Score drift bound</span></div>
+            <div class="card__metric"><strong>0 fail-open</strong><span>Deterministic fallback</span></div>
           </div>
           <div class="card__foot">
-            <div class="card__tags"><span class="tag">Go</span><span class="tag">FastAPI</span><span class="tag">OAuth2</span></div>
+            <div class="card__tags"><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">Instructor</span></div>
             <span class="card__go">Case study <span class="btn__arrow">↗</span></span>
           </div>
-          <a class="card__link" href="work/ghealth.html" aria-label="ghealth case study"></a>
+          <a class="card__link" href="work/knightos.html" aria-label="KnightOS case study"></a>
         </article>
 
         <article class="card" data-cat="systems strategy">
@@ -268,6 +269,58 @@
     </div>
   </section>
 
+  <!-- ============ AI ============ -->
+  <section class="section" id="ai">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Working with AI</div>
+          <h2>I drive the tools.<br><em>I also bound them.</em></h2>
+        </div>
+        <p class="head__note">Opening an LLM is not a skill in 2026 — it's a baseline. What's worth showing is what I build with one, and where I draw the line around its authority.</p>
+      </div>
+
+      <div class="cols" data-reveal>
+        <div class="panel">
+          <h3>Harnesses I run</h3>
+          <div class="rows">
+            <div class="row"><span>Claude · Claude Code</span><span>Daily driver</span></div>
+            <div class="row"><span>Gemini — CLI · Antigravity</span><span>Second model, long context</span></div>
+            <div class="row"><span>Codex · OpenCode · Pi</span><span>Alternative agentic harnesses</span></div>
+            <div class="row"><span>Hermes</span><span>Ollama-first, multi-provider</span></div>
+            <div class="row"><span>GitHub Copilot</span><span>Inline completion</span></div>
+            <div class="row"><span>Microsoft Power Platform</span><span>Power Automate · Power Apps · Dataverse</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>How I actually use them</h3>
+          <div class="rows">
+            <div class="row"><span>Context before prompting</span><span>AGENTS.md · PROJECT_STATE.md</span></div>
+            <div class="row"><span>Typed output, not prose</span><span>Instructor · Pydantic</span></div>
+            <div class="row"><span>Bounded authority</span><span>Guardrails · deterministic fallback</span></div>
+            <div class="row"><span>Spec first</span><span>PDD / BRD before build</span></div>
+            <div class="row"><span>Verify, don't trust</span><span>Tests · smoke scripts</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull">
+        An agent with no written context is just a confident guess. The same discipline that makes a PDD
+        useful makes a prompt useful — and the same instinct that makes a bot auditable makes a model
+        worth trusting.
+      </div>
+
+      <p style="max-width: 68ch; color: var(--muted);">
+        Concretely: the training app in <a href="work/knightos.html">the KnightOS case study</a> runs its
+        reasoning through an LLM that can refine a readiness score by at most fifteen points, must return
+        typed JSON or be rejected outright, and hands control back to a deterministic engine the moment it
+        fails. That is the difference between using a model and shipping one — and it's the same instinct
+        behind writing a PDD before a UiPath developer builds anything.
+      </p>
+    </div>
+  </section>
+
   <!-- ============ CAPABILITIES ============ -->
   <section class="section" id="capabilities">
     <div class="wrap">
@@ -290,7 +343,8 @@
         <div class="skill">
           <div class="skill__label">Automation &amp; Enterprise Systems</div>
           <div class="skill__tags">
-            <span>UiPath</span><span>RPA lifecycle</span><span>SAP Signavio</span><span>S/4HANA</span>
+            <span>UiPath</span><span>RPA lifecycle</span><span>Power Automate</span><span>Power Apps</span>
+            <span>Power Platform</span><span>Dataverse</span><span>SAP Signavio</span><span>S/4HANA</span>
             <span>ECC migration</span><span>Oracle Fusion</span><span>NetSuite</span><span>IBM Maximo</span>
           </div>
         </div>
@@ -299,6 +353,22 @@
           <div class="skill__tags">
             <span>Python (pandas)</span><span>SQL</span><span>Power BI</span><span>Tableau</span>
             <span>Excel</span><span>Go</span><span>Git</span><span>REST APIs</span>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill__label">AI &amp; LLM Engineering</div>
+          <div class="skill__tags">
+            <span>Ollama</span><span>OpenAI-compatible endpoints</span><span>Instructor</span><span>Pydantic schemas</span>
+            <span>Structured output</span><span>Guardrails &amp; fallback design</span><span>Prompt engineering</span>
+            <span>CLI &amp; REST integration</span><span>Agent-readable repos (AGENTS.md)</span>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill__label">AI-assisted delivery</div>
+          <div class="skill__tags">
+            <span>Claude</span><span>Claude Code</span><span>Gemini (CLI + Antigravity)</span><span>Codex</span>
+            <span>OpenCode</span><span>Pi</span><span>Hermes</span><span>Copilot</span><span>Agentic coding workflows</span>
+            <span>Context engineering</span>
           </div>
         </div>
         <div class="skill">
